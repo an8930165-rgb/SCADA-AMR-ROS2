@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<warehouseLayout version="1" frame="map" units="m" sourceWorld="worlds/factory_multistage.world" sourceWorldSha256="2155f39c59f0041d528ae04ae5fb13f023b645d12024c79d109867ea3f19c760" mapIdentity="3a1c2527d851fb330ad5efc5d16896065147a800bc4306271064580f23f39b6b" mapWidth="520" mapHeight="360" resolution="0.05" originX="-13" originY="-9" originYaw="0">
+  <provenance>Factory geometry, buffers and docks from config/factory_stations.yaml; hashes match ROS.</provenance>
+  <feature id="factory_road_upper" role="zone" label="" shape="box" x="0.0" y="1.0" yaw="0" width="23.8" height="2.0" />
+  <feature id="factory_road_lower" role="zone" label="" shape="box" x="0.0" y="-5.8" yaw="0" width="23.8" height="2.0" />
+  <feature id="factory_road_west" role="zone" label="" shape="box" x="-10.9" y="-2.3999999999999995" yaw="0" width="2.0" height="8.8" />
+  <feature id="factory_road_east" role="zone" label="" shape="box" x="10.9" y="-2.3999999999999995" yaw="0" width="2.0" height="8.8" />
+  <feature id="factory_road_connector_-5.4" role="zone" label="" shape="box" x="-5.4" y="-2.4" yaw="0" width="1.6" height="6.8" />
+  <feature id="factory_road_connector_0" role="zone" label="" shape="box" x="0.0" y="-2.4" yaw="0" width="1.6" height="6.8" />
+  <feature id="factory_road_connector_5.4" role="zone" label="" shape="box" x="5.3999999999999995" y="-2.4" yaw="0" width="1.6" height="6.8" />
+  <feature id="factory_road_charging_access" role="zone" label="" shape="box" x="-7.25" y="-7.2" yaw="0" width="5.5" height="1.2" />
+  <feature id="wall_south" role="wall" label="" shape="box" x="0.0" y="-8.059999999999999" yaw="0" width="24.24" height="0.12" />
+  <feature id="wall_north" role="wall" label="" shape="box" x="0.0" y="8.06" yaw="0" width="24.24" height="0.12" />
+  <feature id="wall_west" role="wall" label="" shape="box" x="-12.059999999999999" y="0.0" yaw="0" width="0.12" height="16.0" />
+  <feature id="wall_east" role="wall" label="" shape="box" x="12.06" y="0.0" yaw="0" width="0.12" height="16.0" />
+  <feature id="buffer_IN_01" role="buffer" label="" shape="box" x="-9.100000000000001" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_01" role="buffer" label="" shape="box" x="-7.1" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_01" role="machine" label="01. NGUYÊN LIỆU" shape="box" x="-8.100000000000001" y="5.5" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_02" role="buffer" label="" shape="box" x="-3.7" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_02" role="buffer" label="" shape="box" x="-1.7" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_02" role="machine" label="02. CẮT PHÔI" shape="box" x="-2.7" y="5.5" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_03" role="buffer" label="" shape="box" x="1.7" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_03" role="buffer" label="" shape="box" x="3.7" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_03" role="machine" label="03. GIA CÔNG CNC" shape="box" x="2.7" y="5.5" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_04" role="buffer" label="" shape="box" x="7.1000000000000005" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_04" role="buffer" label="" shape="box" x="9.1" y="3.8000000000000003" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_04" role="machine" label="04. MÀI / TẨY BA VIA" shape="box" x="8.1" y="5.5" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_05" role="buffer" label="" shape="box" x="9.1" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_05" role="buffer" label="" shape="box" x="7.1000000000000005" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_05" role="machine" label="05. RỬA / SẤY" shape="box" x="8.1" y="-1.3" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_06" role="buffer" label="" shape="box" x="3.7" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_06" role="buffer" label="" shape="box" x="1.7" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_06" role="machine" label="06. LẮP RÁP" shape="box" x="2.7" y="-1.3" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_07" role="buffer" label="" shape="box" x="-1.7" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_07" role="buffer" label="" shape="box" x="-3.7" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_07" role="machine" label="07. KIỂM TRA CHẤT LƯỢNG" shape="box" x="-2.7" y="-1.3" yaw="0" width="3.4" height="2.6" />
+  <feature id="buffer_IN_08" role="buffer" label="" shape="box" x="-7.1" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="buffer_OUT_08" role="buffer" label="" shape="box" x="-9.100000000000001" y="-3.0" yaw="0" width="0.9" height="0.4" />
+  <feature id="fenced_08" role="machine" label="08. ĐÓNG GÓI / THÀNH PHẨM" shape="box" x="-8.100000000000001" y="-1.3" yaw="0" width="3.4" height="2.6" />
+  <feature id="IN_01" role="zone" label="IN_01" shape="box" x="-9.1" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_01" role="zone" label="OUT_01" shape="box" x="-7.1" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q01" role="zone" label="Q01" shape="box" x="-8.1" y="2.35" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_02" role="zone" label="IN_02" shape="box" x="-3.7000000000000006" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_02" role="zone" label="OUT_02" shape="box" x="-1.7000000000000002" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q02" role="zone" label="Q02" shape="box" x="-2.7" y="2.35" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_03" role="zone" label="IN_03" shape="box" x="1.6999999999999997" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_03" role="zone" label="OUT_03" shape="box" x="3.7" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q03" role="zone" label="Q03" shape="box" x="2.7" y="2.35" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_04" role="zone" label="IN_04" shape="box" x="7.1" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_04" role="zone" label="OUT_04" shape="box" x="9.1" y="3.1" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q04" role="zone" label="Q04" shape="box" x="8.1" y="2.35" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_05" role="zone" label="IN_05" shape="box" x="9.1" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_05" role="zone" label="OUT_05" shape="box" x="7.1" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q05" role="zone" label="Q05" shape="box" x="8.1" y="-4.45" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_06" role="zone" label="IN_06" shape="box" x="3.7" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_06" role="zone" label="OUT_06" shape="box" x="1.6999999999999997" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q06" role="zone" label="Q06" shape="box" x="2.7" y="-4.45" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_07" role="zone" label="IN_07" shape="box" x="-1.7000000000000002" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_07" role="zone" label="OUT_07" shape="box" x="-3.7000000000000006" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q07" role="zone" label="Q07" shape="box" x="-2.7" y="-4.45" yaw="0" width="0.65" height="0.45" />
+  <feature id="IN_08" role="zone" label="IN_08" shape="box" x="-7.1" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="OUT_08" role="zone" label="OUT_08" shape="box" x="-9.1" y="-3.7" yaw="0" width="0.8" height="0.6" />
+  <feature id="Q08" role="zone" label="Q08" shape="box" x="-8.1" y="-4.45" yaw="0" width="0.65" height="0.45" />
+  <feature id="S1" role="zone" label="S1" shape="box" x="-9.5" y="-7.35" yaw="0" width="0.6" height="0.7" />
+  <feature id="S2" role="zone" label="S2" shape="box" x="-8.375" y="-7.35" yaw="0" width="0.6" height="0.7" />
+  <feature id="S3" role="zone" label="S3" shape="box" x="-7.25" y="-7.35" yaw="0" width="0.6" height="0.7" />
+  <feature id="S4" role="zone" label="S4" shape="box" x="-6.125" y="-7.35" yaw="0" width="0.6" height="0.7" />
+  <feature id="S5" role="zone" label="S5" shape="box" x="-5.0" y="-7.35" yaw="0" width="0.6" height="0.7" />
+</warehouseLayout>

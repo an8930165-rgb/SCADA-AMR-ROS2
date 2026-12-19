@@ -1,0 +1,15 @@
+# Factory là profile hoạt động; các layout cũ được lưu riêng trong legacy.
+schema_version: 1
+layouts:
+  current:
+    name: Kho hiện tại
+    config: legacy/resources/config/robots.yaml
+    traffic: legacy/resources/config/traffic.yaml
+  regular:
+    name: Kho kệ đồng nhất
+    config: legacy/resources/config/robots_regular.yaml
+    traffic: legacy/resources/config/traffic_regular.yaml
+  factory:
+    name: Nhà máy nhiều công đoạn
+    config: factory/config/robots.yaml
+    traffic: factory/config/traffic.yaml

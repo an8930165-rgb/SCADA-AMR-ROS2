@@ -1,0 +1,815 @@
+# Hình học nhà máy đã duyệt. Pose trong file này dùng mét và ĐỘ.
+# Generator tạo world/map/robots/traffic; FactoryRuntime dùng các điểm để chạy sản xuất.
+# rect/area/service_bay/buffer_rect = [x góc trái dưới, y góc trái dưới, rộng, cao] (m).
+# bounds = [xmin, ymin, xmax, ymax]; pose = [x, y, yaw độ].
+# Chú ý: rect ở file traffic lại dùng [xmin, ymin, xmax, ymax], khác file này.
+# Generator có thể ghi lại robots_factory.yaml và traffic_factory.yaml khi chạy generate.
+status: APPROVED_GEOMETRY
+date: '2026-11-12'
+units:
+  length: m
+  heading: degrees
+frame: map
+# Kích thước mặt bằng và vật lý tường/vách (m); thay nhóm này cần sinh lại world và map.
+world:
+  proposed_id: factory_multistage
+  internal_size:
+  - 24.0
+  - 16.0
+  bounds:
+  - -12.0
+  - -8.0
+  - 12.0
+  - 8.0
+  wall_thickness: 0.12
+  wall_height: 1.2
+  cell_fence_height: 0.45
+# Giả định thiết kế đội AMR; design_radius là bán kính dùng kiểm hình học bố cục.
+robot:
+  model: TurtleBot3 Burger
+  # Số ô sạc tối đa; mặc định bật 3 xe, robot_count:=4/5 bật thêm xe.
+  count: 5
+  default_count: 3
+  design_radius: 0.18
+# Lưới occupancy: resolution (m/ô), pixels [rộng, cao], origin [x, y, yaw rad].
+# Các góc của pose trạm vẫn dùng ĐỘ theo units.heading; origin/map_from_world là tọa độ map ROS.
+proposed_map:
+  resolution: 0.05
+  bounds:
+  - -13.0
+  - -9.0
+  - 13.0
+  - 9.0
+  pixels:
+  - 520
+  - 360
+  origin:
+  - -13.0
+  - -9.0
+  - 0.0
+  map_from_world:
+  - 0.0
+  - 0.0
+  - 0.0
+# Bề rộng đường và vị trí các tuyến chính (m), dùng tạo mặt bằng/graph dự phòng.
+# Các mũi tên chỉ biểu diễn luồng ưu tiên; Nav2 tự tính đường trong không gian trống.
+circulation:
+  main_width: 2.0
+  preferred_lane_width: 1.0
+  connector_width: 1.6
+  connectors_x:
+  - -5.4
+  - 0.0
+  - 5.4
+  upper_axis_y: 1.0
+  lower_axis_y: -5.8
+  side_axis_x:
+  - -10.9
+  - 10.9
+  arrows_are_preferences_not_line_following: true
+  roads_are_shared_by_loaded_and_empty_robots: true
+# Giả định tồn ban đầu/sức chứa của thiết kế. FactoryInventory hiện khởi tạo
+# OUT_01=2, các buffer khác=0 và sức chứa 2 trong code; đổi các số mô tả ở đây
+# cần đồng bộ phần runtime. Hàng hóa được mô phỏng, chưa có cơ cấu nâng/hạ thật.
+initial_state:
+  out_01: 2
+  other_in_out: 0
+  input_capacity: 2
+  output_capacity: 2
+  pass_quality_only: true
+  external_inbound_and_shipping_excluded: true
+# ST01–ST08 là CÔNG ĐOẠN SẢN XUẤT, không phải cell lưới cấp quyền trên SCADA.
+# area: vùng đặt máy; service_bay: vùng phục vụ; ports.IN/OUT: điểm nhận/giao.
+# buffer_capacity: sức chứa mỗi cổng; dock_pad_size: kích thước dấu sàn.
+# buffer_rect là hình học buffer, approach là điểm nối vào đường chính.
+# waiting.Qxx là điểm chờ cố định của trạm, khác hốc nhường động của traffic.
+cells:
+- id: ST01
+  name: NGUYÊN LIỆU
+  area:
+  - -9.8
+  - 4.2
+  - 3.4
+  - 2.6
+  service_bay:
+  - -9.8
+  - 2.0
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_01
+      pose:
+      - -9.1
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -9.55
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - -9.1
+      - 1.0
+    OUT:
+      id: OUT_01
+      pose:
+      - -7.1
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -7.55
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - -7.1
+      - 1.0
+  waiting:
+    id: Q01
+    pose:
+    - -8.1
+    - 2.35
+    - 0.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST02
+  name: CẮT PHÔI
+  area:
+  - -4.4
+  - 4.2
+  - 3.4
+  - 2.6
+  service_bay:
+  - -4.4
+  - 2.0
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_02
+      pose:
+      - -3.7
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -4.15
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - -3.7
+      - 1.0
+    OUT:
+      id: OUT_02
+      pose:
+      - -1.7
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -2.15
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - -1.7
+      - 1.0
+  waiting:
+    id: Q02
+    pose:
+    - -2.7
+    - 2.35
+    - 0.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST03
+  name: GIA CÔNG CNC
+  area:
+  - 1.0
+  - 4.2
+  - 3.4
+  - 2.6
+  service_bay:
+  - 1.0
+  - 2.0
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_03
+      pose:
+      - 1.7
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 1.25
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - 1.7
+      - 1.0
+    OUT:
+      id: OUT_03
+      pose:
+      - 3.7
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 3.25
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - 3.7
+      - 1.0
+  waiting:
+    id: Q03
+    pose:
+    - 2.7
+    - 2.35
+    - 0.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST04
+  name: MÀI / TẨY BA VIA
+  area:
+  - 6.4
+  - 4.2
+  - 3.4
+  - 2.6
+  service_bay:
+  - 6.4
+  - 2.0
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_04
+      pose:
+      - 7.1
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 6.65
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - 7.1
+      - 1.0
+    OUT:
+      id: OUT_04
+      pose:
+      - 9.1
+      - 3.1
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 8.65
+      - 3.6
+      - 0.9
+      - 0.4
+      approach:
+      - 9.1
+      - 1.0
+  waiting:
+    id: Q04
+    pose:
+    - 8.1
+    - 2.35
+    - 0.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST05
+  name: RỬA / SẤY
+  area:
+  - 6.4
+  - -2.6
+  - 3.4
+  - 2.6
+  service_bay:
+  - 6.4
+  - -4.8
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_05
+      pose:
+      - 9.1
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 8.65
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - 9.1
+      - -5.8
+    OUT:
+      id: OUT_05
+      pose:
+      - 7.1
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 6.65
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - 7.1
+      - -5.8
+  waiting:
+    id: Q05
+    pose:
+    - 8.1
+    - -4.45
+    - 180.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST06
+  name: LẮP RÁP
+  area:
+  - 1.0
+  - -2.6
+  - 3.4
+  - 2.6
+  service_bay:
+  - 1.0
+  - -4.8
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_06
+      pose:
+      - 3.7
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 3.25
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - 3.7
+      - -5.8
+    OUT:
+      id: OUT_06
+      pose:
+      - 1.7
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - 1.25
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - 1.7
+      - -5.8
+  waiting:
+    id: Q06
+    pose:
+    - 2.7
+    - -4.45
+    - 180.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST07
+  name: KIỂM TRA CHẤT LƯỢNG
+  area:
+  - -4.4
+  - -2.6
+  - 3.4
+  - 2.6
+  service_bay:
+  - -4.4
+  - -4.8
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_07
+      pose:
+      - -1.7
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -2.15
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - -1.7
+      - -5.8
+    OUT:
+      id: OUT_07
+      pose:
+      - -3.7
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -4.15
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - -3.7
+      - -5.8
+  waiting:
+    id: Q07
+    pose:
+    - -2.7
+    - -4.45
+    - 180.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+- id: ST08
+  name: ĐÓNG GÓI / THÀNH PHẨM
+  area:
+  - -9.8
+  - -2.6
+  - 3.4
+  - 2.6
+  service_bay:
+  - -9.8
+  - -4.8
+  - 3.4
+  - 2.2
+  ports:
+    IN:
+      id: IN_08
+      pose:
+      - -7.1
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -7.55
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - -7.1
+      - -5.8
+    OUT:
+      id: OUT_08
+      pose:
+      - -9.1
+      - -3.7
+      - 90.0
+      buffer_capacity: 2
+      dock_pad_size:
+      - 0.8
+      - 0.6
+      buffer_rect:
+      - -9.55
+      - -3.2
+      - 0.9
+      - 0.4
+      approach:
+      - -9.1
+      - -5.8
+  waiting:
+    id: Q08
+    pose:
+    - -8.1
+    - -4.45
+    - 180.0
+  waiting_capacity_robots: 1
+  machines_are_static_visual_models: true
+# Các hình chữ nhật vẽ đường chính, theo [x, y, rộng, cao]; không tự khóa giao thông.
+roads:
+- id: upper
+  rect:
+  - -11.9
+  - 0.0
+  - 23.8
+  - 2.0
+- id: lower
+  rect:
+  - -11.9
+  - -6.8
+  - 23.8
+  - 2.0
+- id: west
+  rect:
+  - -11.9
+  - -6.8
+  - 2.0
+  - 8.8
+- id: east
+  rect:
+  - 9.9
+  - -6.8
+  - 2.0
+  - 8.8
+# Các hành lang nối giữa tuyến trên và tuyến dưới, cùng quy ước rect của file này.
+connectors:
+- id: connector_-5.4
+  rect:
+  - -6.2
+  - -5.8
+  - 1.6
+  - 6.8
+- id: connector_0
+  rect:
+  - -0.8
+  - -5.8
+  - 1.6
+  - 6.8
+- id: connector_5.4
+  rect:
+  - 4.6
+  - -5.8
+  - 1.6
+  - 6.8
+# Sàn xanh nối từng pad sạc với đường chính; robot được dừng/đi trong vùng này.
+# Không phải vùng khóa giao thông; rect = [x, y, rộng, cao] (m).
+# Năm pad chung dải X=[-10; -4,5] m; tâm xe cách nhau 1,125 m.
+# Nối chồng 0,2 m vào đường dưới, giữ khoảng trống ra/vào từng trạm.
+charging_access:
+- id: charging_access
+  rect:
+  - -10.0
+  - -7.8
+  - 5.5
+  - 1.2
+chargers:
+- id: S1
+  robot: robot_1
+  pose:
+  - -9.5
+  - -7.35
+  - 90.0
+  pad_size:
+  - 0.6
+  - 0.7
+  physical_charge_simulated: false
+- id: S2
+  robot: robot_2
+  pose:
+  - -8.375
+  - -7.35
+  - 90.0
+  pad_size:
+  - 0.6
+  - 0.7
+  physical_charge_simulated: false
+- id: S3
+  robot: robot_3
+  pose:
+  - -7.25
+  - -7.35
+  - 90.0
+  pad_size:
+  - 0.6
+  - 0.7
+  physical_charge_simulated: false
+- id: S4
+  robot: robot_4
+  pose:
+  - -6.125
+  - -7.35
+  - 90.0
+  pad_size:
+  - 0.6
+  - 0.7
+  physical_charge_simulated: false
+- id: S5
+  robot: robot_5
+  pose:
+  - -5.0
+  - -7.35
+  - 90.0
+  pad_size:
+  - 0.6
+  - 0.7
+  physical_charge_simulated: false
+# Danh sách vật cản được dùng sinh cả collision Gazebo và occupancy map;
+# không tự đổi kích thước một phía nếu chưa cập nhật các tài nguyên còn lại.
+static_obstacles:
+- id: buffer_IN_01
+  rect:
+  - -9.55
+  - 3.6
+  - 0.9
+  - 0.4
+- id: buffer_OUT_01
+  rect:
+  - -7.55
+  - 3.6
+  - 0.9
+  - 0.4
+- id: fenced_01
+  rect:
+  - -9.8
+  - 4.2
+  - 3.4
+  - 2.6
+- id: buffer_IN_02
+  rect:
+  - -4.15
+  - 3.6
+  - 0.9
+  - 0.4
+- id: buffer_OUT_02
+  rect:
+  - -2.15
+  - 3.6
+  - 0.9
+  - 0.4
+- id: fenced_02
+  rect:
+  - -4.4
+  - 4.2
+  - 3.4
+  - 2.6
+- id: buffer_IN_03
+  rect:
+  - 1.25
+  - 3.6
+  - 0.9
+  - 0.4
+- id: buffer_OUT_03
+  rect:
+  - 3.25
+  - 3.6
+  - 0.9
+  - 0.4
+- id: fenced_03
+  rect:
+  - 1.0
+  - 4.2
+  - 3.4
+  - 2.6
+- id: buffer_IN_04
+  rect:
+  - 6.65
+  - 3.6
+  - 0.9
+  - 0.4
+- id: buffer_OUT_04
+  rect:
+  - 8.65
+  - 3.6
+  - 0.9
+  - 0.4
+- id: fenced_04
+  rect:
+  - 6.4
+  - 4.2
+  - 3.4
+  - 2.6
+- id: buffer_IN_05
+  rect:
+  - 8.65
+  - -3.2
+  - 0.9
+  - 0.4
+- id: buffer_OUT_05
+  rect:
+  - 6.65
+  - -3.2
+  - 0.9
+  - 0.4
+- id: fenced_05
+  rect:
+  - 6.4
+  - -2.6
+  - 3.4
+  - 2.6
+- id: buffer_IN_06
+  rect:
+  - 3.25
+  - -3.2
+  - 0.9
+  - 0.4
+- id: buffer_OUT_06
+  rect:
+  - 1.25
+  - -3.2
+  - 0.9
+  - 0.4
+- id: fenced_06
+  rect:
+  - 1.0
+  - -2.6
+  - 3.4
+  - 2.6
+- id: buffer_IN_07
+  rect:
+  - -2.15
+  - -3.2
+  - 0.9
+  - 0.4
+- id: buffer_OUT_07
+  rect:
+  - -4.15
+  - -3.2
+  - 0.9
+  - 0.4
+- id: fenced_07
+  rect:
+  - -4.4
+  - -2.6
+  - 3.4
+  - 2.6
+- id: buffer_IN_08
+  rect:
+  - -7.55
+  - -3.2
+  - 0.9
+  - 0.4
+- id: buffer_OUT_08
+  rect:
+  - -9.55
+  - -3.2
+  - 0.9
+  - 0.4
+- id: fenced_08
+  rect:
+  - -9.8
+  - -2.6
+  - 3.4
+  - 2.6
+# Bảy chuyến hợp lệ: OUT của công đoạn trước → IN của công đoạn kế tiếp.
+# Bộ lập lịch hiện cũng nối ST01→ST02→...→ST08 theo chỉ số trong code;
+# đổi luồng sản xuất cần đồng bộ scheduler. Traffic quản lý quyền đi trên đường.
+transport_edges:
+- source: OUT_01
+  destination: IN_02
+- source: OUT_02
+  destination: IN_03
+- source: OUT_03
+  destination: IN_04
+- source: OUT_04
+  destination: IN_05
+- source: OUT_05
+  destination: IN_06
+- source: OUT_06
+  destination: IN_07
+- source: OUT_07
+  destination: IN_08

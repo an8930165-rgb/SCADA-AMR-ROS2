@@ -1,0 +1,23 @@
+[
+  {
+    "layout_id": "current",
+    "name": "Kho hiện tại",
+    "map_identity": "c5664c93c0777053ac267089c873e4f9a021ed8f0d8f59b835f3015c6cf7c151",
+    "world_hash": "ed43a2e929dcbabfcb5a686622137a8ccdae6e72fcfdc622c298346edf32bd63",
+    "layout_revision": "08e23d245fadcdeb88af73372722f8bc73d2c437ce6377e5534aa3cc699a992b"
+  },
+  {
+    "layout_id": "regular",
+    "name": "Kho kệ đồng nhất",
+    "map_identity": "2dae524713a3c7a55d5d334d288c290ca90d6bc3490c1abe307e8743a633cd19",
+    "world_hash": "bbdf583b3ad537ec9aa8b064f4ea75e320fb8e6910515db5bdaf2028ed47eb0d",
+    "layout_revision": "1a2b272bc86312705d05acd15cc27174129a683c8295d691e80ee6e5d1f2ce5d"
+  },
+  {
+    "layout_id": "factory",
+    "name": "Nhà máy nhiều công đoạn",
+    "map_identity": "3a1c2527d851fb330ad5efc5d16896065147a800bc4306271064580f23f39b6b",
+    "world_hash": "801d10aedb4610b0fb4671d359fc5af9431188df29d8991d95af59086e2b2420",
+    "layout_revision": "e3cde5d6b07e9fcea781657dbda9a02728e20c7e258bbd30aa5c9c6b05e8ab27"
+  }
+]

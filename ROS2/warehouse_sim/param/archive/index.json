@@ -1,0 +1,42 @@
+{
+  "archived_on": "2026-10-17",
+  "runtime_installed": false,
+  "files": [
+    {
+      "original_path": "param/burger_warehouse.yaml",
+      "archived_path": "param/archive/burger_warehouse.yaml",
+      "sha256": "40afea37c546517093b615b46157159f42a6036ed8cad480e48f5279d3545d19",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    },
+    {
+      "original_path": "param/burger_warehouse_v2.yaml",
+      "archived_path": "param/archive/burger_warehouse_v2.yaml",
+      "sha256": "b1721a462cdcc1580b83e40d1dc0c59ca144cc9081f5aa84654ce286dd5b9c3c",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    },
+    {
+      "original_path": "param/burger_warehouse_v2_simtime.yaml",
+      "archived_path": "param/archive/burger_warehouse_v2_simtime.yaml",
+      "sha256": "f0a0ed5ccf7bb16d25975421eaad8fd3956b814d25b18a343f0efd5bfce7852e",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    },
+    {
+      "original_path": "param/burger_warehouse.yaml.bak-20260924-155109",
+      "archived_path": "param/archive/burger_warehouse.yaml.bak-20260924-155109",
+      "sha256": "378baa886ef28633e4c9c6ec4fb80bc895c7755ad5bb671c3790b1ecbada350d",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    },
+    {
+      "original_path": "param/burger_warehouse_simtime.yaml.bak",
+      "archived_path": "param/archive/burger_warehouse_simtime.yaml.bak",
+      "sha256": "8479f8b2525ab565b765532702ff073dd12984376a00fd49bb982d28a72810b3",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    },
+    {
+      "original_path": "param/burger_warehouse_simtime.yaml.bak.~1~",
+      "archived_path": "param/archive/burger_warehouse_simtime.yaml.bak.~1~",
+      "sha256": "246d4558c3c0a54d4dc9d8aa9c02c3a7399a9f3a7b25a91cbf1aa2d59fe96e7d",
+      "reason": "Không được scripts, launch, config hay code vận hành hiện tại tham chiếu; giữ để đối chiếu."
+    }
+  ]
+}

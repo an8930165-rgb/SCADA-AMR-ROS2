@@ -1,0 +1,49 @@
+# Nghiệp vụ sản xuất, được FactoryRuntime/FactoryScheduler đọc khi chạy layout:=factory.
+# File này cùng factory_stations.yaml được checksum theo nội dung thô.
+# Khi sửa kể cả comment rồi nạp lại monitor, dùng phiên sim mới; giữ nguyên journal cũ.
+# Giả định cho đồ án; thời gian tính theo giây mô phỏng, chưa phải số liệu nhà máy thật.
+schema_version: 1
+layout: factory
+# File tọa độ trạm, IN/OUT, Q và sạc; đường dẫn tương đối cùng thư mục config.
+geometry: layout.yaml
+# Thời gian mô phỏng lấy/giao một đơn vị hàng tại trạm (s), sau khi xác nhận đến đích.
+service_seconds: 2.0
+# Sai số vị trí cho phép tại dock (m); cần đạt cả hướng và xác nhận dừng.
+arrival_xy_tolerance: 0.05
+# Sai số hướng tại dock (rad); pose trong file hình học dùng độ và được đổi khi nạp.
+arrival_yaw_tolerance: 0.05
+# Thời gian đợi pose/odom xác nhận sau kết quả Nav2 thành công (s).
+arrival_settle_seconds: 2.0
+# Chỉ thử lại lỗi timeout/pose cũ tạm thời, không thử lại lỗi an toàn.
+# Số lần thử lại hữu hạn cho lỗi planner timeout hoặc pose tạm cũ.
+navigation_retry_limit: 2
+# Khoảng chờ giữa các lần thử lại lỗi tạm thời (s mô phỏng).
+navigation_retry_seconds: 5.0
+# Nhả quyền sử dụng dock khi robot đã rời vị trí phục vụ đủ khoảng cách này (m).
+station_release_distance: 0.65
+# Khoảng cách xét robot/đích khác đang chiếm mặt dock hoặc điểm chờ (m).
+station_conflict_distance: 0.70
+# Thời gian tăng ưu tiên cho chuyến chờ lâu trong phạm vi robot được phép nhận (s).
+# Chuyến quá hạn này cũng không được giao cho robot chuyên trách khu vực khác.
+aging_seconds: 90.0
+# Chu kỳ bổ sung một kiện ở OUT_01 khi auto đang chạy và buffer còn chỗ (s).
+source_interval: 30.0
+# Chu kỳ lấy thành phẩm khỏi OUT_08 khi auto đang chạy (s); đây là mô phỏng xuất ngoài nhà máy.
+shipping_interval: 10.0
+# true: tiếp tục cấp nguyên liệu; false: chạy lượng hàng đã có để thử theo lô.
+continuous_feed: true
+# ST01 cấp nguyên liệu trực tiếp tại OUT; ST02–ST08 xử lý hàng tại IN.
+# Thời gian xử lý tại ST01 đến ST08 theo đúng thứ tự mảng (s mô phỏng).
+process_seconds: [0.0, 12.0, 25.0, 10.0, 15.0, 20.0, 12.0, 15.0]
+# Vai trò mặc định cho phiên mới; phân công đã lưu/được SCADA đổi không bị ghi đè mỗi tick.
+# upstream chỉ nhận chặng 01→02, 02→03; middle chỉ nhận 03→04, 04→05;
+# downstream chỉ nhận 05→06, 06→07, 07→08.
+# Chỉ any (Hỗ trợ toàn nhà máy) được nhận cả 7 chặng, sau robot chuyên trách đang rảnh.
+# disabled không nhận chuyến mới. Đổi phân công chỉ áp dụng sau chuyến đang thực hiện.
+default_roles:
+  robot_1: upstream
+  robot_2: middle
+  robot_3: downstream
+  # Chỉ được tạo context khi robot_count bật xe này.
+  robot_4: any
+  robot_5: any

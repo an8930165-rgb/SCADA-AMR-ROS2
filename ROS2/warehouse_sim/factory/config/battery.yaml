@@ -1,0 +1,14 @@
+# Pin giả lập cho factory. Khoảng cách mét, phần trăm 0..100, thời gian /clock.
+schema_version: 1
+range_m: 1000.0
+low_percent: 20.0
+reserve_percent: 5.0
+charge_percent_per_second: 1.0
+minimum_charge_seconds: 60.0
+source_timeout_seconds: 3.0
+initial_percent:
+  robot_1: 60.0
+  robot_2: 70.0
+  robot_3: 80.0
+  robot_4: 100.0
+  robot_5: 30.0

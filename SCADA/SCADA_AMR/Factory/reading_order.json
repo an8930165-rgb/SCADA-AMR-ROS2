@@ -1,0 +1,195 @@
+﻿{
+  "target": "factory, 4 robots; dynamic fleet roster preserved",
+  "old_compile_count": 50,
+  "new_compile_count": 29,
+  "mapping": {
+    "Controls/NeedleGauge.cs": [
+      "Factory/Controls/Widgets.cs"
+    ],
+    "Controls/UiIcons.cs": [
+      "Factory/Controls/Widgets.cs"
+    ],
+    "Controls/RobotDataCard.cs": [
+      "Factory/Controls/Widgets.cs"
+    ],
+    "Controls/RobotTrendChart.cs": [
+      "Factory/Controls/Widgets.cs"
+    ],
+    "Services/RobotTrendHistory.cs": [
+      "Factory/Services/MonitoringService.cs"
+    ],
+    "Form1.Data.cs": [
+      "Factory/UI/Form1.Monitoring.cs"
+    ],
+    "Form1.Trend.cs": [
+      "Factory/UI/Form1.Monitoring.cs"
+    ],
+    "Form1.Connection.cs": [
+      "Factory/UI/Form1.cs"
+    ],
+    "Form1.cs": [
+      "Factory/UI/Form1.cs"
+    ],
+    "Form1.Designer.cs": [
+      "Factory/UI/Form1.Designer.cs"
+    ],
+    "Form1.Control.cs": [
+      "Factory/UI/Form1.Operations.cs"
+    ],
+    "Models/UdpPacket.cs": [
+      "Factory/Networking/JsonProtocol.cs"
+    ],
+    "Models/TelemetryPacket.cs": [
+      "Factory/Models/RobotModels.cs"
+    ],
+    "Models/BatteryTelemetry.cs": [
+      "Factory/Models/RobotModels.cs"
+    ],
+    "Form1.Battery.cs": [
+      "Factory/UI/Form1.Monitoring.cs"
+    ],
+    "Models/ControlModels.cs": [
+      "Factory/Models/NavigationModels.cs",
+      "Factory/Networking/JsonProtocol.cs"
+    ],
+    "Models/ManualControlState.cs": [
+      "Factory/Models/RobotModels.cs",
+      "Factory/Networking/JsonProtocol.cs"
+    ],
+    "Networking/UdpControlClient.Operator.cs": [
+      "Factory/Networking/ControlClient.Commands.cs"
+    ],
+    "Form1.Manual.cs": [
+      "Factory/UI/Form1.Operations.cs"
+    ],
+    "Models/FactoryModels.cs": [
+      "Factory/Models/FactoryModels.cs",
+      "Factory/Networking/JsonProtocol.cs"
+    ],
+    "Networking/UdpControlClient.Factory.cs": [
+      "Factory/Networking/ControlClient.Commands.cs"
+    ],
+    "Controls/WarehouseMapControl.Factory.cs": [
+      "Factory/Controls/FactoryMapControl.cs"
+    ],
+    "Form1.Factory.cs": [
+      "Factory/UI/Form1.Production.cs"
+    ],
+    "Models/WarehouseModels.cs": [
+      "Factory/Models/FactoryModels.cs",
+      "Factory/Networking/JsonProtocol.cs",
+      "Legacy/RegularCompatibility.cs"
+    ],
+    "Networking/UdpControlClient.Warehouse.cs": [
+      "Legacy/RegularCompatibility.cs"
+    ],
+    "Controls/WarehouseMapControl.Inventory.cs": [
+      "Factory/Controls/FactoryMapControl.cs",
+      "Legacy/RegularCompatibility.cs"
+    ],
+    "Form1.Warehouse.cs": [
+      "Factory/UI/Form1.Production.cs",
+      "Legacy/RegularCompatibility.cs"
+    ],
+    "Models/LayoutProfile.cs": [
+      "Factory/Models/MapModels.cs"
+    ],
+    "Form1.Layout.cs": [
+      "Factory/UI/Form1.cs"
+    ],
+    "Models/OperatorModels.cs": [
+      "Factory/Models/RobotModels.cs"
+    ],
+    "Models/WarehouseMap.cs": [
+      "Factory/Models/MapModels.cs"
+    ],
+    "Models/WarehouseLayout.cs": [
+      "Factory/Models/MapModels.cs"
+    ],
+    "Controls/WarehouseMapControl.cs": [
+      "Factory/Controls/FactoryMapControl.cs"
+    ],
+    "Services/ExcelReportWriter.cs": [
+      "Factory/Services/ExcelReports.cs"
+    ],
+    "Services/AutomaticTripHistory.cs": [
+      "Factory/Services/HistoryStore.cs"
+    ],
+    "Services/RobotAlertTracker.cs": [
+      "Factory/Services/MonitoringService.cs"
+    ],
+    "Controls/ReportControls.cs": [
+      "Factory/Controls/Widgets.cs"
+    ],
+    "Form1.History.cs": [
+      "Factory/UI/Form1.History.cs"
+    ],
+    "Form1.Reports.cs": [
+      "Factory/UI/Form1.History.cs"
+    ],
+    "Services/OperatorStore.cs": [
+      "Factory/Services/HistoryStore.cs"
+    ],
+    "Networking/ScadaRefreshRates.cs": [
+      "Factory/Networking/FleetClient.cs"
+    ],
+    "Networking/UdpTestClient.cs": [
+      "Factory/Networking/TelemetryClient.cs"
+    ],
+    "Networking/UdpControlClient.cs": [
+      "Factory/Networking/ControlClient.cs"
+    ],
+    "Networking/UdpFleetClient.cs": [
+      "Factory/Networking/FleetClient.cs"
+    ],
+    "Networking/TrafficGeometryCache.cs": [
+      "Factory/Networking/FleetClient.cs"
+    ],
+    "Form1.Fleet.cs": [
+      "Factory/UI/Form1.Operations.cs"
+    ],
+    "Program.cs": [
+      "Program.cs"
+    ],
+    "Properties/AssemblyInfo.cs": [
+      "Properties/AssemblyInfo.cs"
+    ],
+    "Properties/Resources.Designer.cs": [
+      "Properties/Resources.Designer.cs"
+    ],
+    "Properties/Settings.Designer.cs": [
+      "Properties/Settings.Designer.cs"
+    ]
+  },
+  "reading_order": [
+    "Program.cs",
+    "Factory/UI/Form1.cs",
+    "Factory/UI/Form1.Designer.cs",
+    "Factory/UI/Form1.Operations.cs",
+    "Factory/UI/Form1.Monitoring.cs",
+    "Factory/UI/Form1.Production.cs",
+    "Factory/UI/Form1.History.cs",
+    "Factory/Models/RobotModels.cs",
+    "Factory/Models/FactoryModels.cs",
+    "Factory/Models/NavigationModels.cs",
+    "Factory/Models/MapModels.cs",
+    "Factory/Networking/JsonProtocol.cs",
+    "Factory/Networking/FleetClient.cs",
+    "Factory/Networking/TelemetryClient.cs",
+    "Factory/Networking/ControlClient.cs",
+    "Factory/Networking/ControlClient.Commands.cs",
+    "Factory/Controls/FactoryMapControl.cs",
+    "Factory/Controls/Widgets.cs",
+    "Factory/Services/HistoryStore.cs",
+    "Factory/Services/MonitoringService.cs",
+    "Factory/Services/ExcelReports.cs"
+  ],
+  "legacy_compiled": "Legacy/RegularCompatibility.cs",
+  "archive_not_compiled": "Archive/source_before_factory_20261118.zip",
+  "analytics_reading_order": [
+    "Factory/UI/Form1.Analytics.cs",
+    "Factory/Models/AnalyticsModels.cs",
+    "Factory/Networking/ControlClient.Analytics.cs",
+    "Factory/Controls/AnalyticsCharts.cs"
+  ]
+}

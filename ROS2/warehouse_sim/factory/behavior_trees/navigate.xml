@@ -1,0 +1,45 @@
+<!-- Mỗi giây BT xin lại đường qua coordinator trước khi FollowPath nhận.
+     native_navigation=true: Nav2 tính đường mới, coordinator cập nhật quyền;
+     false: dùng đường đăng ký của chế độ cũ. Một path đầy đủ không đồng
+     nghĩa robot được quyền vào mọi giao lộ trên tuyến. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <TrafficWait goal="{goal}">
+    <!-- Cây thử lại nhiệm vụ điều hướng khi nhánh con thất bại, giới hạn 6 lần. -->
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <!-- Pipeline cho phép cập nhật đường trong lúc controller đang bám đường. -->
+      <PipelineSequence name="NavigateWithReplanning">
+        <!-- Xin lại đường khoảng 1 Hz, không phải gửi lại lệnh UDP mỗi giây. -->
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" server_name="compute_traffic_path_to_pose"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <!-- FollowPath tính vận tốc; lỗi cục bộ thử xóa local costmap một lần. -->
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="goal_checker"/>
+          <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <!-- GoalUpdated cho phép xét đích mới; RoundRobin luân phiên các recovery. -->
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </Sequence>
+          <!-- spin_dist dùng rad; wait_duration và quãng thời gian BT dùng giây. -->
+          <Spin spin_dist="1.57"/>
+          <Wait wait_duration="5"/>
+          <!-- BackUp 0,30 m là recovery của BT Nav2. Phục hồi cặp của bridge
+               là nhánh riêng với bước 0,05 m và tổng tối đa 0,15 m.
+               Vận tốc của cả hai vẫn đi qua các lớp kiểm tra an toàn. -->
+          <BackUp backup_dist="0.30" backup_speed="0.05"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+    </TrafficWait>
+  </BehaviorTree>
+</root>

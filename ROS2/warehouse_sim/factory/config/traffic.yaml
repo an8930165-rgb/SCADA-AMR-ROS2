@@ -1,0 +1,1051 @@
+# Cấu hình nhà máy: cell hiển thị, cấp quyền theo hình học.
+schema_version: 1
+policy: spatial_horizon
+map: ../maps/factory_map.yaml
+operating_area_map: ../maps/operating_area.yaml
+dock_navigation:
+  enabled: true
+  geometry: layout.yaml
+  waypoint_behavior_tree: ../behavior_trees/waypoint.xml
+  waypoint_xy_tolerance: 0.15
+  waypoint_yaw_tolerance_deg: 15.0
+robot_radius: 0.18
+navigation_robot_radius: 0.17
+reservation_margin: 0.15
+freshness_timeout: 1.5
+blocked_timeout: 15.0
+max_leg_length: 0.3
+spatial_horizon:
+  continuous_tracking: true
+  native_navigation: true
+  stationary_yield: true
+  # Bật hình học factory và chờ đích đang bị xe khác chiếm chỗ.
+  # Khi simple_traffic bật, planner không nhận mask dải quyền toàn tuyến.
+  factory_coordination: true
+  # RUN đủ 0,9 m; SLOW 50%; WAIT ở 0,5 m. Nhả WAIT ở 0,65 m sau 0,3 s.
+  simple_traffic: true
+  # Các tham số tránh/nhường phía dưới còn dùng cho nhánh phục hồi hiếm.
+  # Luồng thường dùng ba trạng thái trong traffic/simple/policy.py;
+  # không tự đi tới hốc nhường chỉ vì hai tuyến giao nhau.
+  # Không dùng ngoại lệ bám đuôi/song song. Cùng chiều chỉ để chọn thứ tự.
+  same_direction:
+    enabled: false
+    target_distance: 0.8
+    parallel_clearance: 0.65
+    reaction_time: 0.5
+    braking_deceleration: 0.35
+    max_speed: 0.20
+    preview_distance: 1.4
+    direction_degrees: 15.0
+    lateral_tolerance: 0.15
+    confirm_time: 0.25
+  yield_detection_distance: 2.0
+  # Dải quyền cũ còn bảo vệ DDS trong 1 s. Chỉ xử lý cặp khi vòng chờ
+  # hình học thật, cả hai xe đã dừng và không còn đoạn an toàn để tiến,
+  # ổn định quá cửa sổ này. Gate vẫn chặn ngay khi có nguy cơ va chạm.
+  yield_conflict_delay: 1.2
+  native_backup:
+    enabled: true
+    step: 0.05
+    max_distance: 0.15
+    speed: 0.04
+    timeout: 6.0
+  corner_rounding_distance: 0.3
+  safety_margin: 0.12
+  wall_margin: 0.02
+  arrival_xy_tolerance: 0.05
+  arrival_yaw_tolerance: 0.05
+  path_tolerance: 0.05
+  normal_path_deviation: 0.3
+  passing_path_deviation: 0.12
+  headon_distance: 3.5
+  passing_offset: 0.45
+  passing_max_offset: 0.7
+  holding_clearance: 0.25
+  recovery_search_radius: 0.9
+  recovery_search_max_radius: 2.0
+  recovery_cooldown: 10.0
+  max_recovery_attempts: 2
+  traffic_hold_delay: 1.0
+  replan_wait: 10.0
+  yield_replan_wait: 15.0
+  yield_min_wait: 5.0
+  deadlock_wait: 10.0
+  yield_recheck_wait: 5.0
+  recovery_wait_timeout: 60.0
+  progress_timeout: 20.0
+  recovery_path_clearance: 0.65
+rolling_horizon:
+  lookahead_distance: 0.9
+  goal_tolerance: 0.25
+  critical_sections: []
+waypoints:
+  upper_0:
+  - -10.9
+  - 1.0
+  upper_1:
+  - -9.5
+  - 1.0
+  upper_2:
+  - -9.1
+  - 1.0
+  upper_3:
+  - -8.375
+  - 1.0
+  upper_4:
+  - -8.1
+  - 1.0
+  upper_5:
+  - -7.25
+  - 1.0
+  upper_6:
+  - -7.1
+  - 1.0
+  upper_7:
+  - -6.125
+  - 1.0
+  upper_8:
+  - -5.4
+  - 1.0
+  upper_9:
+  - -5.0
+  - 1.0
+  upper_10:
+  - -3.7
+  - 1.0
+  upper_11:
+  - -2.7
+  - 1.0
+  upper_12:
+  - -1.7
+  - 1.0
+  upper_13:
+  - -1.5
+  - 1.0
+  upper_14:
+  - 0.0
+  - 1.0
+  upper_15:
+  - 1.5
+  - 1.0
+  upper_16:
+  - 1.7
+  - 1.0
+  upper_17:
+  - 2.7
+  - 1.0
+  upper_18:
+  - 3.7
+  - 1.0
+  upper_19:
+  - 5.4
+  - 1.0
+  upper_20:
+  - 7.1
+  - 1.0
+  upper_21:
+  - 8.1
+  - 1.0
+  upper_22:
+  - 9.1
+  - 1.0
+  upper_23:
+  - 10.9
+  - 1.0
+  lower_0:
+  - -10.9
+  - -5.8
+  lower_1:
+  - -9.5
+  - -5.8
+  lower_2:
+  - -9.1
+  - -5.8
+  lower_3:
+  - -8.375
+  - -5.8
+  lower_4:
+  - -8.1
+  - -5.8
+  lower_5:
+  - -7.25
+  - -5.8
+  lower_6:
+  - -7.1
+  - -5.8
+  lower_7:
+  - -6.125
+  - -5.8
+  lower_8:
+  - -5.4
+  - -5.8
+  lower_9:
+  - -5.0
+  - -5.8
+  lower_10:
+  - -3.7
+  - -5.8
+  lower_11:
+  - -2.7
+  - -5.8
+  lower_12:
+  - -1.7
+  - -5.8
+  lower_13:
+  - -1.5
+  - -5.8
+  lower_14:
+  - 0.0
+  - -5.8
+  lower_15:
+  - 1.5
+  - -5.8
+  lower_16:
+  - 1.7
+  - -5.8
+  lower_17:
+  - 2.7
+  - -5.8
+  lower_18:
+  - 3.7
+  - -5.8
+  lower_19:
+  - 5.4
+  - -5.8
+  lower_20:
+  - 7.1
+  - -5.8
+  lower_21:
+  - 8.1
+  - -5.8
+  lower_22:
+  - 9.1
+  - -5.8
+  lower_23:
+  - 10.9
+  - -5.8
+  IN_01:
+  - -9.1
+  - 3.1
+  OUT_01:
+  - -7.1
+  - 3.1
+  Q01:
+  - -8.1
+  - 2.35
+  IN_02:
+  - -3.7
+  - 3.1
+  OUT_02:
+  - -1.7
+  - 3.1
+  Q02:
+  - -2.7
+  - 2.35
+  IN_03:
+  - 1.7
+  - 3.1
+  OUT_03:
+  - 3.7
+  - 3.1
+  Q03:
+  - 2.7
+  - 2.35
+  IN_04:
+  - 7.1
+  - 3.1
+  OUT_04:
+  - 9.1
+  - 3.1
+  Q04:
+  - 8.1
+  - 2.35
+  IN_05:
+  - 9.1
+  - -3.7
+  OUT_05:
+  - 7.1
+  - -3.7
+  Q05:
+  - 8.1
+  - -4.45
+  IN_06:
+  - 3.7
+  - -3.7
+  OUT_06:
+  - 1.7
+  - -3.7
+  Q06:
+  - 2.7
+  - -4.45
+  IN_07:
+  - -1.7
+  - -3.7
+  OUT_07:
+  - -3.7
+  - -3.7
+  Q07:
+  - -2.7
+  - -4.45
+  IN_08:
+  - -7.1
+  - -3.7
+  OUT_08:
+  - -9.1
+  - -3.7
+  Q08:
+  - -8.1
+  - -4.45
+  S1:
+  - -9.5
+  - -7.35
+  S2:
+  - -8.375
+  - -7.35
+  S3:
+  - -7.25
+  - -7.35
+  S4:
+  - -6.125
+  - -7.35
+  S5:
+  - -5.0
+  - -7.35
+edges:
+- - upper_0
+  - upper_1
+- - upper_1
+  - upper_2
+- - upper_2
+  - upper_3
+- - upper_3
+  - upper_4
+- - upper_4
+  - upper_5
+- - upper_5
+  - upper_6
+- - upper_6
+  - upper_7
+- - upper_7
+  - upper_8
+- - upper_8
+  - upper_9
+- - upper_9
+  - upper_10
+- - upper_10
+  - upper_11
+- - upper_11
+  - upper_12
+- - upper_12
+  - upper_13
+- - upper_13
+  - upper_14
+- - upper_14
+  - upper_15
+- - upper_15
+  - upper_16
+- - upper_16
+  - upper_17
+- - upper_17
+  - upper_18
+- - upper_18
+  - upper_19
+- - upper_19
+  - upper_20
+- - upper_20
+  - upper_21
+- - upper_21
+  - upper_22
+- - upper_22
+  - upper_23
+- - lower_0
+  - lower_1
+- - lower_1
+  - lower_2
+- - lower_2
+  - lower_3
+- - lower_3
+  - lower_4
+- - lower_4
+  - lower_5
+- - lower_5
+  - lower_6
+- - lower_6
+  - lower_7
+- - lower_7
+  - lower_8
+- - lower_8
+  - lower_9
+- - lower_9
+  - lower_10
+- - lower_10
+  - lower_11
+- - lower_11
+  - lower_12
+- - lower_12
+  - lower_13
+- - lower_13
+  - lower_14
+- - lower_14
+  - lower_15
+- - lower_15
+  - lower_16
+- - lower_16
+  - lower_17
+- - lower_17
+  - lower_18
+- - lower_18
+  - lower_19
+- - lower_19
+  - lower_20
+- - lower_20
+  - lower_21
+- - lower_21
+  - lower_22
+- - lower_22
+  - lower_23
+- - upper_0
+  - lower_0
+- - upper_23
+  - lower_23
+- - upper_8
+  - lower_8
+- - upper_14
+  - lower_14
+- - upper_19
+  - lower_19
+- - IN_01
+  - upper_2
+- - OUT_01
+  - upper_6
+- - Q01
+  - upper_4
+- - IN_02
+  - upper_10
+- - OUT_02
+  - upper_12
+- - Q02
+  - upper_11
+- - IN_03
+  - upper_16
+- - OUT_03
+  - upper_18
+- - Q03
+  - upper_17
+- - IN_04
+  - upper_20
+- - OUT_04
+  - upper_22
+- - Q04
+  - upper_21
+- - IN_05
+  - lower_22
+- - OUT_05
+  - lower_20
+- - Q05
+  - lower_21
+- - IN_06
+  - lower_18
+- - OUT_06
+  - lower_16
+- - Q06
+  - lower_17
+- - IN_07
+  - lower_12
+- - OUT_07
+  - lower_10
+- - Q07
+  - lower_11
+- - IN_08
+  - lower_6
+- - OUT_08
+  - lower_2
+- - Q08
+  - lower_4
+- - S1
+  - lower_1
+- - S2
+  - lower_3
+- - S3
+  - lower_5
+- - S4
+  - lower_7
+- - S5
+  - lower_9
+zones:
+- id: cell_00_00
+  rect:
+  - -12
+  - -8
+  - -10
+  - -6
+- id: cell_01_00
+  rect:
+  - -10
+  - -8
+  - -8
+  - -6
+- id: cell_02_00
+  rect:
+  - -8
+  - -8
+  - -6
+  - -6
+- id: cell_03_00
+  rect:
+  - -6
+  - -8
+  - -4
+  - -6
+- id: cell_04_00
+  rect:
+  - -4
+  - -8
+  - -2
+  - -6
+- id: cell_05_00
+  rect:
+  - -2
+  - -8
+  - 0
+  - -6
+- id: cell_06_00
+  rect:
+  - 0
+  - -8
+  - 2
+  - -6
+- id: cell_07_00
+  rect:
+  - 2
+  - -8
+  - 4
+  - -6
+- id: cell_08_00
+  rect:
+  - 4
+  - -8
+  - 6
+  - -6
+- id: cell_09_00
+  rect:
+  - 6
+  - -8
+  - 8
+  - -6
+- id: cell_10_00
+  rect:
+  - 8
+  - -8
+  - 10
+  - -6
+- id: cell_11_00
+  rect:
+  - 10
+  - -8
+  - 12
+  - -6
+- id: cell_00_01
+  rect:
+  - -12
+  - -6
+  - -10
+  - -4
+- id: cell_01_01
+  rect:
+  - -10
+  - -6
+  - -8
+  - -4
+- id: cell_02_01
+  rect:
+  - -8
+  - -6
+  - -6
+  - -4
+- id: cell_03_01
+  rect:
+  - -6
+  - -6
+  - -4
+  - -4
+- id: cell_04_01
+  rect:
+  - -4
+  - -6
+  - -2
+  - -4
+- id: cell_05_01
+  rect:
+  - -2
+  - -6
+  - 0
+  - -4
+- id: cell_06_01
+  rect:
+  - 0
+  - -6
+  - 2
+  - -4
+- id: cell_07_01
+  rect:
+  - 2
+  - -6
+  - 4
+  - -4
+- id: cell_08_01
+  rect:
+  - 4
+  - -6
+  - 6
+  - -4
+- id: cell_09_01
+  rect:
+  - 6
+  - -6
+  - 8
+  - -4
+- id: cell_10_01
+  rect:
+  - 8
+  - -6
+  - 10
+  - -4
+- id: cell_11_01
+  rect:
+  - 10
+  - -6
+  - 12
+  - -4
+- id: cell_00_02
+  rect:
+  - -12
+  - -4
+  - -10
+  - -2
+- id: cell_01_02
+  rect:
+  - -10
+  - -4
+  - -8
+  - -2
+- id: cell_02_02
+  rect:
+  - -8
+  - -4
+  - -6
+  - -2
+- id: cell_03_02
+  rect:
+  - -6
+  - -4
+  - -4
+  - -2
+- id: cell_04_02
+  rect:
+  - -4
+  - -4
+  - -2
+  - -2
+- id: cell_05_02
+  rect:
+  - -2
+  - -4
+  - 0
+  - -2
+- id: cell_06_02
+  rect:
+  - 0
+  - -4
+  - 2
+  - -2
+- id: cell_07_02
+  rect:
+  - 2
+  - -4
+  - 4
+  - -2
+- id: cell_08_02
+  rect:
+  - 4
+  - -4
+  - 6
+  - -2
+- id: cell_09_02
+  rect:
+  - 6
+  - -4
+  - 8
+  - -2
+- id: cell_10_02
+  rect:
+  - 8
+  - -4
+  - 10
+  - -2
+- id: cell_11_02
+  rect:
+  - 10
+  - -4
+  - 12
+  - -2
+- id: cell_00_03
+  rect:
+  - -12
+  - -2
+  - -10
+  - 0
+- id: cell_01_03
+  rect:
+  - -10
+  - -2
+  - -8
+  - 0
+- id: cell_02_03
+  rect:
+  - -8
+  - -2
+  - -6
+  - 0
+- id: cell_03_03
+  rect:
+  - -6
+  - -2
+  - -4
+  - 0
+- id: cell_04_03
+  rect:
+  - -4
+  - -2
+  - -2
+  - 0
+- id: cell_05_03
+  rect:
+  - -2
+  - -2
+  - 0
+  - 0
+- id: cell_06_03
+  rect:
+  - 0
+  - -2
+  - 2
+  - 0
+- id: cell_07_03
+  rect:
+  - 2
+  - -2
+  - 4
+  - 0
+- id: cell_08_03
+  rect:
+  - 4
+  - -2
+  - 6
+  - 0
+- id: cell_09_03
+  rect:
+  - 6
+  - -2
+  - 8
+  - 0
+- id: cell_10_03
+  rect:
+  - 8
+  - -2
+  - 10
+  - 0
+- id: cell_11_03
+  rect:
+  - 10
+  - -2
+  - 12
+  - 0
+- id: cell_00_04
+  rect:
+  - -12
+  - 0
+  - -10
+  - 2
+- id: cell_01_04
+  rect:
+  - -10
+  - 0
+  - -8
+  - 2
+- id: cell_02_04
+  rect:
+  - -8
+  - 0
+  - -6
+  - 2
+- id: cell_03_04
+  rect:
+  - -6
+  - 0
+  - -4
+  - 2
+- id: cell_04_04
+  rect:
+  - -4
+  - 0
+  - -2
+  - 2
+- id: cell_05_04
+  rect:
+  - -2
+  - 0
+  - 0
+  - 2
+- id: cell_06_04
+  rect:
+  - 0
+  - 0
+  - 2
+  - 2
+- id: cell_07_04
+  rect:
+  - 2
+  - 0
+  - 4
+  - 2
+- id: cell_08_04
+  rect:
+  - 4
+  - 0
+  - 6
+  - 2
+- id: cell_09_04
+  rect:
+  - 6
+  - 0
+  - 8
+  - 2
+- id: cell_10_04
+  rect:
+  - 8
+  - 0
+  - 10
+  - 2
+- id: cell_11_04
+  rect:
+  - 10
+  - 0
+  - 12
+  - 2
+- id: cell_00_05
+  rect:
+  - -12
+  - 2
+  - -10
+  - 4
+- id: cell_01_05
+  rect:
+  - -10
+  - 2
+  - -8
+  - 4
+- id: cell_02_05
+  rect:
+  - -8
+  - 2
+  - -6
+  - 4
+- id: cell_03_05
+  rect:
+  - -6
+  - 2
+  - -4
+  - 4
+- id: cell_04_05
+  rect:
+  - -4
+  - 2
+  - -2
+  - 4
+- id: cell_05_05
+  rect:
+  - -2
+  - 2
+  - 0
+  - 4
+- id: cell_06_05
+  rect:
+  - 0
+  - 2
+  - 2
+  - 4
+- id: cell_07_05
+  rect:
+  - 2
+  - 2
+  - 4
+  - 4
+- id: cell_08_05
+  rect:
+  - 4
+  - 2
+  - 6
+  - 4
+- id: cell_09_05
+  rect:
+  - 6
+  - 2
+  - 8
+  - 4
+- id: cell_10_05
+  rect:
+  - 8
+  - 2
+  - 10
+  - 4
+- id: cell_11_05
+  rect:
+  - 10
+  - 2
+  - 12
+  - 4
+- id: cell_00_06
+  rect:
+  - -12
+  - 4
+  - -10
+  - 6
+- id: cell_01_06
+  rect:
+  - -10
+  - 4
+  - -8
+  - 6
+- id: cell_02_06
+  rect:
+  - -8
+  - 4
+  - -6
+  - 6
+- id: cell_03_06
+  rect:
+  - -6
+  - 4
+  - -4
+  - 6
+- id: cell_04_06
+  rect:
+  - -4
+  - 4
+  - -2
+  - 6
+- id: cell_05_06
+  rect:
+  - -2
+  - 4
+  - 0
+  - 6
+- id: cell_06_06
+  rect:
+  - 0
+  - 4
+  - 2
+  - 6
+- id: cell_07_06
+  rect:
+  - 2
+  - 4
+  - 4
+  - 6
+- id: cell_08_06
+  rect:
+  - 4
+  - 4
+  - 6
+  - 6
+- id: cell_09_06
+  rect:
+  - 6
+  - 4
+  - 8
+  - 6
+- id: cell_10_06
+  rect:
+  - 8
+  - 4
+  - 10
+  - 6
+- id: cell_11_06
+  rect:
+  - 10
+  - 4
+  - 12
+  - 6
+- id: cell_00_07
+  rect:
+  - -12
+  - 6
+  - -10
+  - 8
+- id: cell_01_07
+  rect:
+  - -10
+  - 6
+  - -8
+  - 8
+- id: cell_02_07
+  rect:
+  - -8
+  - 6
+  - -6
+  - 8
+- id: cell_03_07
+  rect:
+  - -6
+  - 6
+  - -4
+  - 8
+- id: cell_04_07
+  rect:
+  - -4
+  - 6
+  - -2
+  - 8
+- id: cell_05_07
+  rect:
+  - -2
+  - 6
+  - 0
+  - 8
+- id: cell_06_07
+  rect:
+  - 0
+  - 6
+  - 2
+  - 8
+- id: cell_07_07
+  rect:
+  - 2
+  - 6
+  - 4
+  - 8
+- id: cell_08_07
+  rect:
+  - 4
+  - 6
+  - 6
+  - 8
+- id: cell_09_07
+  rect:
+  - 6
+  - 6
+  - 8
+  - 8
+- id: cell_10_07
+  rect:
+  - 8
+  - 6
+  - 10
+  - 8
+- id: cell_11_07
+  rect:
+  - 10
+  - 6
+  - 12
+  - 8

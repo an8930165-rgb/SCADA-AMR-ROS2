@@ -1,0 +1,448 @@
+# NAVIGATION FACTORY — đọc controller_server/costmap để chỉnh tốc độ và khoảng cách.
+# Đơn vị: m/s, rad/s, mét, giây; các khóa có hậu tố _ms dùng mili giây.
+# factory_profile chỉ dùng khi ghép cấu hình, không được gửi thành một node ROS.
+# Đọc lần lượt: định vị/map → BT → controller → costmap → planner → phục hồi → vận tốc.
+# Đây là MẪU: launch fleet tạo YAML tạm /tmp/warehouse_fleet_nav_.../<robot>/nav2.yaml
+# rồi gán namespace, frame, topic, BT và một số ngưỡng theo layout/traffic đang chọn.
+# Tần số: Hz; thời gian thường là s. bt_loop_duration, default_server_timeout,
+# wait_for_service_timeout và waypoint_pause_duration dùng ms.
+# Khoảng cách: m; góc: rad; vận tốc: m/s, rad/s.
+# Mẫu tham số Nav2 đang dùng cho TurtleBot3 Burger, đơn vị chuẩn: mét, giây, radian.
+# Mỗi khối tên node chứa ros__parameters. Fleet sao chép mẫu rồi gán frame/topic riêng.
+# use_sim_time=true dùng /clock của Gazebo thay đồng hồ thực cho dữ liệu ROS.
+
+# Shared Nav2 tuning: ROS 2 Humble, Gazebo Classic, TurtleBot3 Burger.
+# Source topics/frames are unprefixed; warehouse_fleet generates each namespace.
+# Robot frames: odom -> base_footprint -> base_scan.
+# Khi dùng AMCL, AMCL phát map -> odom; ground_truth dùng node định vị Gazebo riêng.
+# Start with nav2_bringup/bringup_launch.py, slam:=False, use_sim_time:=True.
+# Pass the newly saved warehouse_map.yaml through the map:= launch argument.
+# Charging-bay tuning and verification: docs/NARROW_SPACE_TUNING.md.
+
+# AMCL so khớp lidar với map để ước lượng pose và phát TF map → odom.
+# Chỉ chạy khối này khi chọn localization.source=amcl; ground_truth không cần
+# 2D Pose Estimate và không chạy AMCL trong launch fleet.
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    scan_topic: /scan
+    map_topic: /map
+    tf_broadcast: true
+    transform_tolerance: 0.5
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    # Hạt là các giả thuyết vị trí robot. Nhiều hạt tăng chi phí tính toán và khả năng biểu diễn
+    # vị trí.
+    min_particles: 500
+    max_particles: 2000
+    max_beams: 60
+    pf_err: 0.05
+    pf_z: 0.99
+    laser_model_type: likelihood_field
+    # Negative limits use the min/max reported by the LaserScan message.
+    laser_min_range: -1.0
+    laser_max_range: -1.0
+    laser_likelihood_max_dist: 2.0
+    sigma_hit: 0.2
+    z_hit: 0.5
+    z_rand: 0.5
+    z_short: 0.05
+    z_max: 0.05
+    lambda_short: 0.1
+    do_beamskip: false
+    # Lower motion thresholds allow updates during slow warehouse motion.
+    # These do not correct bad TF, timestamps, or a distorted map.
+    # Ngưỡng quãng đường (m) và góc quay (rad) kích hoạt cập nhật định vị khi robot di chuyển.
+    update_min_d: 0.05
+    update_min_a: 0.05
+    resample_interval: 1
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    save_pose_rate: 0.5
+    set_initial_pose: false
+    always_reset_initial_pose: false
+
+# Map server đọc YAML/PGM và publish /map; fleet chỉ tạo một map server cho cả đội.
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    # bringup_launch.py fills this from map:=...
+    yaml_filename: ""
+    topic_name: map
+    frame_id: map
+
+# Behavior Tree điều hành nhiệm vụ NavigateToPose: lập đường, bám đường và phục hồi khi cần.
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    transform_tolerance: 0.2
+    # Chu kỳ tick Behavior Tree (ms), khác chu kỳ xin lại đường trong XML BT.
+    bt_loop_duration: 10
+    # Hạn chờ phản hồi action BT (ms); fleet có thể ghi đè để đủ thời gian DDS/bridge.
+    default_server_timeout: 20
+    wait_for_service_timeout: 1000
+    # Use the built-in BT XML and plugin list of the installed Humble version.
+
+bt_navigator_navigate_to_pose_rclcpp_node:
+  ros__parameters:
+    use_sim_time: true
+
+bt_navigator_navigate_through_poses_rclcpp_node:
+  ros__parameters:
+    use_sim_time: true
+
+# Controller đọc đường dự kiến và odom để tính vận tốc đi/quay cho robot.
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 10.0
+    odom_topic: /odom
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    # Thời gian controller chịu lỗi tính lệnh tạm thời trước khi trả lỗi (s).
+    failure_tolerance: 0.3
+    # Humble uses the singular progress_checker_plugin parameter.
+    progress_checker_plugin: progress_checker
+    goal_checker_plugins: [goal_checker]
+    controller_plugins: [FollowPath]
+    # Kiểm tra robot có tiến triển trong khoảng thời gian cho phép, kể cả quay tại chỗ.
+    progress_checker:
+      # Count safe in-place rotation as progress, including slowed bay turns.
+      plugin: "nav2_controller::PoseProgressChecker"
+      required_movement_radius: 0.05
+      required_movement_angle: 0.10
+      # Nav2 báo thiếu tiến triển nếu không đạt quãng dịch/góc yêu cầu trong hạn này (s).
+      movement_time_allowance: 20.0
+    # Xác định đã đến đích bằng sai số vị trí (m) và hướng (rad), không đòi trùng tuyệt đối.
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      stateful: true
+      # Giá trị mẫu; fleet có thể dùng ngưỡng nhỏ hơn arrival_xy_tolerance của bridge
+      # để chừa biên cho mẫu pose xác nhận cuối.
+      xy_goal_tolerance: 0.10
+      yaw_goal_tolerance: 0.05
+    # DWB thử các chuyển động ngắn, chấm điểm theo vật cản/đường/đích rồi chọn vận tốc.
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: false
+      min_vel_x: 0.0
+      min_vel_y: 0.0
+      # Vận tốc tiến lớn nhất (m/s); max_vel_theta phía dưới là tốc độ quay (rad/s).
+      max_vel_x: 0.20
+      max_vel_y: 0.0
+      max_vel_theta: 0.8
+      min_speed_xy: 0.0
+      max_speed_xy: 0.20
+      min_speed_theta: 0.0
+      # Giới hạn gia tốc tiến (m/s²) và gia tốc quay (rad/s²); giảm tốc dùng các giá trị âm.
+      acc_lim_x: 0.5
+      acc_lim_y: 0.0
+      acc_lim_theta: 1.5
+      decel_lim_x: -0.5
+      decel_lim_y: 0.0
+      decel_lim_theta: -1.5
+      # Số mẫu vận tốc DWB thử: tăng mẫu có thể mượt hơn nhưng tốn CPU hơn.
+      vx_samples: 15
+      vy_samples: 1
+      vtheta_samples: 20
+      # Khoảng thời gian DWB dự đoán mỗi quỹ đạo (giây), không phải tổng thời gian chạy mô
+      # phỏng.
+      sim_time: 1.7
+      linear_granularity: 0.025
+      angular_granularity: 0.025
+      transform_tolerance: 0.2
+      xy_goal_tolerance: 0.10
+      trans_stopped_velocity: 0.02
+      short_circuit_trajectory_evaluation: true
+      stateful: true
+      # Các hàm chấm điểm: tránh vật cản, bám đường, hướng về đích và tránh dao động.
+      # scale là trọng số, không phải khoảng cách an toàn tính bằng mét.
+      critics: [RotateToGoal, Oscillation, BaseObstacle, GoalAlign, PathAlign, PathDist, GoalDist]
+      BaseObstacle.scale: 0.02
+      PathAlign.scale: 32.0
+      PathAlign.forward_point_distance: 0.1
+      GoalAlign.scale: 24.0
+      GoalAlign.forward_point_distance: 0.1
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+      RotateToGoal.scale: 32.0
+      # Hệ số giảm tốc lúc căn hướng gần đích; đây là hệ số, không phải bán kính.
+      RotateToGoal.slowing_factor: 5.0
+      RotateToGoal.lookahead_time: -1.0
+
+# Bản đồ chi phí cục bộ quanh robot, dùng odom và lidar để xử lý vật cản gần.
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: odom
+      robot_base_frame: base_footprint
+      # Tần số cập nhật costmap (Hz); publish_frequency là tần số phát ảnh costmap.
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      transform_tolerance: 0.3
+      # Cửa sổ chi phí đi theo robot; width/height phía dưới tính bằng mét.
+      rolling_window: true
+      width: 3
+      height: 3
+      resolution: 0.05
+      # Mẫu single robot; launch fleet ghi đè bán kính và đệm theo
+      # navigation_robot_radius/wall_margin trong legacy/resources/config/traffic.yaml.
+      robot_radius: 0.14
+      footprint_padding: 0.01
+      plugins: [obstacle_layer, inflation_layer]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          # marking ghi vật cản từ scan; clearing dùng tia đo để xóa vùng đã trống.
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          max_obstacle_height: 2.0
+          obstacle_min_range: 0.0
+          # Khoảng xa nhất scan được dùng ghi vật cản (m).
+          obstacle_max_range: 2.5
+          raytrace_min_range: 0.0
+          # Tầm raytrace xóa dấu vật cản (m); ảnh hưởng việc xóa vết robot đã đi qua.
+          raytrace_max_range: 3.5
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        # Độ dốc giảm chi phí theo khoảng cách: lớn hơn làm chi phí giảm nhanh hơn.
+        cost_scaling_factor: 5.0
+        # Vùng tăng chi phí quanh vật cản (m), thường hiện hồng/đỏ trên RViz.
+        # Inflation ảnh hưởng lựa chọn đường, không làm thay đổi hình học tường/kệ trong Gazebo.
+        inflation_radius: 0.20
+      always_send_full_costmap: true
+
+local_costmap_client:
+  ros__parameters:
+    use_sim_time: true
+
+local_costmap_rclcpp_node:
+  ros__parameters:
+    use_sim_time: true
+
+# Bản đồ chi phí toàn kho trong frame map, kết hợp map tĩnh và lidar cho global planner.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: map
+      robot_base_frame: base_footprint
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      transform_tolerance: 0.3
+      # StaticLayer adopts the saved map's resolution and origin.
+      resolution: 0.05
+      track_unknown_space: true
+      # Fleet ghi đè hai giá trị này từ legacy/resources/config/traffic.yaml như local costmap.
+      robot_radius: 0.14
+      footprint_padding: 0.01
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /map
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          max_obstacle_height: 2.0
+          obstacle_min_range: 0.0
+          obstacle_max_range: 2.5
+          raytrace_min_range: 0.0
+          raytrace_max_range: 3.5
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.20
+      always_send_full_costmap: true
+
+global_costmap_client:
+  ros__parameters:
+    use_sim_time: true
+
+global_costmap_rclcpp_node:
+  ros__parameters:
+    use_sim_time: true
+
+# Global planner tìm đường đến goal trên global costmap; Navfn ở đây dùng Dijkstra vì
+# use_astar=false.
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    expected_planner_frequency: 1.0
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      # Planner có thể tìm đích gần vị trí yêu cầu trong bán kính này (m);
+      # bridge native còn kiểm/khôi phục endpoint chính xác của lệnh SCADA.
+      tolerance: 0.10
+      use_astar: false
+      allow_unknown: false
+
+# Làm mượt hình dạng đường; khác velocity_smoother là làm mượt lệnh vận tốc.
+smoother_server:
+  ros__parameters:
+    use_sim_time: true
+    smoother_plugins: [simple_smoother]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      max_its: 1000
+      do_refinement: true
+
+# Các hành vi quay/lùi/chờ phục vụ phục hồi Nav2; không phải thuật toán nhường đường cả đội.
+behavior_server:
+  ros__parameters:
+    use_sim_time: true
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: [spin, backup, drive_on_heading, assisted_teleop, wait]
+    # These behavior plugin names use '/' on Humble.
+    spin:
+      plugin: "nav2_behaviors/Spin"
+    backup:
+      plugin: "nav2_behaviors/BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors/DriveOnHeading"
+    assisted_teleop:
+      plugin: "nav2_behaviors/AssistedTeleop"
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    global_frame: odom
+    robot_base_frame: base_footprint
+    transform_tolerance: 0.2
+    # Khoảng dự đoán vật cản của các behavior (s); khác cửa sổ cấp quyền giao thông.
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 0.8
+    min_rotational_vel: 0.15
+    rotational_acc_lim: 1.5
+
+# Theo chuỗi waypoint của action Nav2 khi được gọi; không tự phân công nhiệm vụ từ SCADA.
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: true
+    loop_rate: 20
+    stop_on_failure: true
+    waypoint_task_executor_plugin: wait_at_waypoint
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: true
+      waypoint_pause_duration: 0
+
+# Giới hạn thay đổi vận tốc theo thời gian trước khi qua gate/Collision Monitor.
+# OPEN_LOOP lấy trạng thái nội bộ để làm mượt, không dùng phản hồi odom kiểu CLOSED_LOOP.
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: true
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: OPEN_LOOP
+    # Các mảng vận tốc/gia tốc theo thứ tự [x, y, yaw]; Burger không chạy ngang theo y.
+    max_velocity: [0.15, 0.0, 0.8]
+    # Thành phần x âm cho phép lùi qua smoother; quyền lùi thực tế do action/gate kiểm.
+    min_velocity: [-0.10, 0.0, -0.8]
+    max_accel: [0.5, 0.0, 1.5]
+    max_decel: [-0.5, 0.0, -1.5]
+    odom_topic: /odom
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+
+# warehouse_fleet launches this node and binds frames/topics per robot.
+# Keep the near-body stop and slowdown; predict collisions along commanded motion
+# instead of stopping every rotation when a long static forward zone meets a wall.
+# Lớp kiểm tra lidar cuối chuỗi vận tốc, có thể giảm tốc/dừng dù controller đang muốn đi.
+# Fleet bật traffic sẽ đổi đầu vào runtime thành cmd_vel_traffic; YAML mẫu vẫn là cmd_vel_raw.
+collision_monitor:
+  ros__parameters:
+    use_sim_time: true
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    cmd_vel_in_topic: cmd_vel_raw
+    cmd_vel_out_topic: cmd_vel
+    transform_tolerance: 0.2
+    # Tuổi nguồn cảm biến tối đa Collision Monitor chấp nhận (s).
+    source_timeout: 0.5
+    base_shift_correction: true
+    stop_pub_timeout: 1.0
+    polygons: [CircleSlow, CircleStop, MotionApproach]
+    # Vùng gần vật cản yêu cầu giảm tốc; giữ 85% vận tốc để rẽ lối hẹp
+    # không bị nhân giảm quá nhiều. CircleStop/MotionApproach vẫn kiểm va chạm.
+    CircleSlow:
+      type: circle
+      radius: 0.25
+      action_type: slowdown
+      max_points: 1
+      # Đây là tỉ lệ vận tốc còn lại, không phải phần trăm vận tốc bị giảm.
+      slowdown_ratio: 0.85
+      visualize: true
+      polygon_pub_topic: collision_slow
+      enabled: true
+    # Vùng sát thân yêu cầu dừng. Bán kính này khác inflation_radius của costmap.
+    CircleStop:
+      type: circle
+      radius: 0.16
+      action_type: stop
+      max_points: 1
+      visualize: true
+      polygon_pub_topic: collision_stop
+      enabled: true
+    # Dự đoán va chạm theo vận tốc yêu cầu, horizon và bước thời gian phía dưới tính bằng giây.
+    MotionApproach:
+      type: circle
+      radius: 0.16
+      action_type: approach
+      time_before_collision: 1.5
+      simulation_time_step: 0.02
+      max_points: 1
+      visualize: true
+      polygon_pub_topic: collision_approach
+      enabled: true
+    # Fleet có thể thêm nguồn peer/đổi sang scan_collision khi bật điều phối native.
+    # Đây là nguồn cảm biến ROS, không phải gói UDP từ WinForms.
+    observation_sources: [scan]
+    scan:
+      type: scan
+      topic: /scan
+      enabled: true
+
+# Các giá trị cố định trước đây nằm rải trong launch NAV.
+factory_profile:
+  bt_loop_duration_five_ms: 50
+  bt_server_timeout_ms: 1000
+  progress_radius_m: 0.02
+  rotation_shim:
+    plugin: nav2_rotation_shim_controller::RotationShimController
+    primary_controller: dwb_core::DWBLocalPlanner
+    angular_dist_threshold: 0.65
+    forward_sampling_distance: 0.35
+    shorten_transformed_plan: true
+    forward_prune_distance: 0.8
+    prune_distance: 0.8
+    rotate_to_heading_angular_vel: 0.5
+    max_angular_accel: 1.5
+    simulate_ahead_time: 1.0

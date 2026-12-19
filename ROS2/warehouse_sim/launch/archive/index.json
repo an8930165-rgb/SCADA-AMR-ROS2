@@ -1,0 +1,12 @@
+{
+  "archived_on": "2026-10-17",
+  "runtime_installed": false,
+  "files": [
+    {
+      "original_path": "launch/spawn_3_robots.launch.py",
+      "archived_path": "launch/archive/spawn_3_robots.launch.py",
+      "sha256": "23114358dab2a4de73a94fd69a910b30563362412fb15884434b441e50004ce1",
+      "reason": "Launch thử nghiệm tb1/tb2/tb3 đã được thay bằng warehouse_fleet_sim.launch.py."
+    }
+  ]
+}

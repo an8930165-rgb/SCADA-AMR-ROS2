@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>warehouse_sim</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="vietanh@todo.todo">vietanh</maintainer>
+  <license>TODO: License declaration</license>
+
+  <!-- test_depend phục vụ kiểm tra khi phát triển; không tự khởi động node lúc chạy mô -->
+  <!-- phỏng. -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+  <!-- Launch va mo phong -->
+<!-- exec_depend khai báo package cần có khi chạy; rosdep đọc danh sách để cài phụ thuộc. -->
+<exec_depend>ament_index_python</exec_depend>
+<exec_depend>launch</exec_depend>
+<exec_depend>launch_ros</exec_depend>
+<exec_depend>ros2launch</exec_depend>
+<exec_depend>gazebo_ros</exec_depend>
+<exec_depend>turtlebot3_gazebo</exec_depend>
+
+<!-- Quy trinh dieu huong -->
+<exec_depend>nav2_bringup</exec_depend>
+<exec_depend>rviz2</exec_depend>
+<exec_depend>ros2run</exec_depend>
+<exec_depend>tf2_ros</exec_depend>
+<exec_depend>robot_state_publisher</exec_depend>
+<exec_depend>nav2_amcl</exec_depend>
+<exec_depend>nav2_map_server</exec_depend>
+<exec_depend>nav2_controller</exec_depend>
+<exec_depend>nav2_planner</exec_depend>
+<exec_depend>nav2_smac_planner</exec_depend>
+<exec_depend>nav2_navfn_planner</exec_depend>
+<exec_depend>nav2_smoother</exec_depend>
+<exec_depend>nav2_behaviors</exec_depend>
+<exec_depend>nav2_bt_navigator</exec_depend>
+<exec_depend>nav2_waypoint_follower</exec_depend>
+<exec_depend>nav2_velocity_smoother</exec_depend>
+<exec_depend>nav2_collision_monitor</exec_depend>
+<exec_depend>nav2_lifecycle_manager</exec_depend>
+<exec_depend>nav2_rviz_plugins</exec_depend>
+<!-- Bridge cung cấp node UDP và traffic_gate; launch fleet cần package này được build/cài. -->
+<exec_depend>warehouse_udp_bridge</exec_depend>
+<exec_depend>warehouse_traffic_bt</exec_depend>
+<!-- Bo kiem tra cau hinh doi robot, khong khoi dong ROS nodes -->
+<exec_depend>python3-yaml</exec_depend>
+<!-- Cong cu khoi tao AMCL va nghiem thu Nav2 theo robot -->
+<exec_depend>rclpy</exec_depend>
+<exec_depend>action_msgs</exec_depend>
+<exec_depend>nav2_msgs</exec_depend>
+<exec_depend>nav2_rotation_shim_controller</exec_depend>
+<exec_depend>nav_msgs</exec_depend>
+<exec_depend>geometry_msgs</exec_depend>
+<exec_depend>sensor_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend>std_srvs</exec_depend>
+<exec_depend>rosgraph_msgs</exec_depend>
+<exec_depend>lifecycle_msgs</exec_depend>
+<exec_depend>gazebo_msgs</exec_depend>
+<exec_depend>gazebo_plugins</exec_depend>
+<exec_depend>unique_identifier_msgs</exec_depend>
+<exec_depend>visualization_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

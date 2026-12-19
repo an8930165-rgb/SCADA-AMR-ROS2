@@ -1,0 +1,166 @@
+# Profile hiển thị mẫu. rviz_config.py nhân các display theo danh sách robot khi chạy fleet.
+# robot_1 ở đây là mẫu topic; launch thay nhóm hiển thị và công cụ theo robot được chọn.
+
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Tool Properties
+    Name: Tool Properties
+  - Class: rviz_common/Views
+    Name: Views
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+Visualization Manager:
+  Class: ""
+  Name: root
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    # Mọi dữ liệu hiển thị được biến đổi về map nhờ TF, nên scan/robot/map có thể chồng khớp.
+    Fixed Frame: map
+    Frame Rate: 15
+  # Mỗi display đăng ký một loại dữ liệu ROS: map, lidar, mô hình, costmap hoặc đường đi.
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Color: 160; 160; 164
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/Map
+      Name: Warehouse map
+      Enabled: true
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+      Use Timestamp: false
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_1/robot_description
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+      TF Prefix: robot_1
+      Visual Enabled: true
+      Collision Enabled: false
+      Update Interval: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Topic:
+        Value: /robot_1/scan
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        History Policy: Keep Last
+      Size (Pixels): 3
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 0; 255; 255
+      Decay Time: 0
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: true
+      Alpha: 0.35
+      Color Scheme: costmap
+      Topic:
+        Value: /robot_1/global_costmap/costmap
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Map
+      Name: Local costmap
+      Enabled: true
+      Alpha: 0.45
+      Color Scheme: costmap
+      Topic:
+        Value: /robot_1/local_costmap/costmap
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Path
+      Name: Planned path
+      Enabled: true
+      Color: 255; 0; 0
+      Line Style: Lines
+      Line Width: 0.025
+      Topic:
+        Value: /robot_1/plan
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Path
+      Name: Local plan
+      Enabled: true
+      Color: 0; 100; 255
+      Line Style: Lines
+      Topic:
+        Value: /robot_1/local_plan
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Polygon
+      Name: Footprint
+      Enabled: true
+      Color: 0; 255; 255
+      Alpha: 1
+      Topic:
+        Value: /robot_1/local_costmap/published_footprint
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Show Names: true
+      Marker Scale: 0.25
+  # Công cụ tương tác gửi initialpose/action đến robot được chọn, không tự dịch chuyển entity
+  # Gazebo.
+  # Goal trực tiếp không được traffic_gate cấp permit trong chế độ điều phối mặc định.
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Covariance x: 0.25
+      Covariance y: 0.25
+      Covariance yaw: 0.06853891909122467
+      Topic:
+        Value: /robot_1/initialpose
+        Depth: 1
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: nav2_rviz_plugins/GoalTool
+  # Chỉ cấu hình góc nhìn/camera RViz, không phải pose hay tham số điều khiển robot.
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: map
+      Scale: 100
+      X: 0
+      Y: 0
+      Angle: -1.5708
+Window Geometry:
+  Width: 1400
+  Height: 900
+  Hide Left Dock: false
+  Hide Right Dock: true

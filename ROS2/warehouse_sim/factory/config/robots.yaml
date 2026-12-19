@@ -1,0 +1,72 @@
+# Sinh từ factory_stations.yaml; yaw của ROS dùng radian.
+# Catalog có 5 xe; enabled là mặc định, robot_count:=3/4/5 chọn số xe cho từng phiên.
+# Truyền cùng robot_count cho sim/nav/rviz/monitor; không ghi ngược lựa chọn vào YAML.
+schema_version: 1
+stage: runtime_enabled
+fleet:
+  ros_distro: humble
+  simulator: gazebo_classic
+  model: burger
+  use_sim_time: true
+  localization:
+    source: ground_truth
+    publish_rate: 30.0
+    map_from_world:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+  world: factory/worlds/factory.world
+  map: factory/maps/factory_map.yaml
+  nav2_params: factory/config/navigation.yaml
+  spawn_clearance_radius: 0.18
+  shared:
+    clock: /clock
+    map: /map
+    tf: /tf
+    tf_static: /tf_static
+    map_frame: map
+  udp:
+    transport: udp
+    bind_host: 0.0.0.0
+    bind_port: 15000
+robots:
+- id: robot_1
+  namespace: robot_1
+  gazebo_entity: robot_1_burger
+  enabled: true
+  spawn:
+    x: -9.5
+    y: -7.35
+    yaw: 1.5707963267948966
+- id: robot_2
+  namespace: robot_2
+  gazebo_entity: robot_2_burger
+  enabled: true
+  spawn:
+    x: -8.375
+    y: -7.35
+    yaw: 1.5707963267948966
+- id: robot_3
+  namespace: robot_3
+  gazebo_entity: robot_3_burger
+  enabled: true
+  spawn:
+    x: -7.25
+    y: -7.35
+    yaw: 1.5707963267948966
+- id: robot_4
+  namespace: robot_4
+  gazebo_entity: robot_4_burger
+  enabled: false
+  spawn:
+    x: -6.125
+    y: -7.35
+    yaw: 1.5707963267948966
+- id: robot_5
+  namespace: robot_5
+  gazebo_entity: robot_5_burger
+  enabled: false
+  spawn:
+    x: -5.0
+    y: -7.35
+    yaw: 1.5707963267948966

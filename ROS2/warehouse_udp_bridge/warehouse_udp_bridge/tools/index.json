@@ -1,0 +1,12 @@
+{
+  "organized_on": "2026-10-17",
+  "kind": "optional_diagnostic_tool",
+  "files": [
+    {
+      "original_path": "warehouse_udp_bridge/udp_probe_node.py",
+      "current_path": "warehouse_udp_bridge/tools/udp_probe_node.py",
+      "sha256": "69c09e17da95490eb33d7953747e12f3bf4d2e4c05168ffefc26d0a9c9b7b922",
+      "reason": "Chỉ thử kết nối PING/PONG, không tham gia luồng chạy mô phỏng; giữ executable udp_probe."
+    }
+  ]
+}

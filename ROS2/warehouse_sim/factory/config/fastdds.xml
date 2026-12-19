@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <!-- Profile DDS cho giao tiếp node ROS nội bộ, khác UDP JSON cổng15000 của SCADA. -->
+  <!-- Lớp truyền DDS giữa các node ROS. Cổng UDP 15000/JSON của WinForms
+       được đặt ở robots*.yaml, không được cấu hình trong file này. -->
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>warehouse_udp_transport</transport_id>
+      <type>UDPv4</type>
+      <!-- Map factory lớn và discovery nhiều stack tạo burst UDP. Bộ đệm
+           socket lớn hơn tránh mất fragment/endpoint lúc NAV mở lại.
+           Đây không phải socket UDP JSON của gateway/WinForms. -->
+      <sendBufferSize>4194304</sendBufferSize>
+      <receiveBufferSize>4194304</receiveBufferSize>
+    </transport_descriptor>
+  </transport_descriptors>
+  <!-- is_default_profile áp cấu hình cho participant DDS khi runner nạp
+       FASTRTPS_DEFAULT_PROFILES_FILE trỏ đến file này. -->
+  <participant profile_name="warehouse_udp_only" is_default_profile="true">
+    <rtps>
+      <userTransports><transport_id>warehouse_udp_transport</transport_id></userTransports>
+      <!-- Dùng transport UDPv4 đã khai báo và bỏ transport tích hợp; runner chỉ nạp khi chưa -->
+      <!-- có profile khác. -->
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

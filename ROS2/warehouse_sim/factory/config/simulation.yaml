@@ -1,0 +1,6 @@
+# Nhịp /clock tính theo thời gian mô phỏng. 50 Hz vẫn cho khoảng 13 Hz
+# thực khi RTF=0,26, tránh clock 10 Hz bị cách nhau gần một giây thực.
+# Giữ nguyên các hạn kiểm tra nguồn cũ ở localizer, gate và UDP bridge.
+gazebo:
+  ros__parameters:
+    publish_rate: 50.0

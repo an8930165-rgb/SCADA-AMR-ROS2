@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<warehouseLayout version="1" frame="map" units="m" sourceWorld="worlds/warehouse.world" sourceWorldSha256="ed43a2e929dcbabfcb5a686622137a8ccdae6e72fcfdc622c298346edf32bd63" mapIdentity="c5664c93c0777053ac267089c873e4f9a021ed8f0d8f59b835f3015c6cf7c151" mapWidth="152" mapHeight="108" resolution="0.05" originX="-3.79" originY="-2.75" originYaw="0">
+  <provenance>Generated from exact model/link/visual geometry in warehouse.world. Floor zones are visual annotations; PGM remains the occupancy source. Regenerate and revalidate this asset after world/map changes.</provenance>
+  <feature id="wall_north" role="wall" label="" x="0" y="2.625" yaw="0" shape="box" width="7.575" height="0.0375" />
+  <feature id="wall_south" role="wall" label="" x="0" y="-2.625" yaw="0" shape="box" width="7.575" height="0.0375" />
+  <feature id="wall_east" role="wall" label="" x="3.75" y="0" yaw="0" shape="box" width="0.0375" height="5.325" />
+  <feature id="wall_west" role="wall" label="" x="-3.75" y="0" yaw="0" shape="box" width="0.0375" height="5.325" />
+  <feature id="shelf_top_A" role="shelf" label="A1" x="-2.025" y="0.9875" yaw="0" shape="box" width="0.5625" height="1.225" />
+  <feature id="shelf_top_B" role="shelf" label="B1" x="-0.675" y="0.99" yaw="0" shape="box" width="0.5625" height="0.7" />
+  <feature id="shelf_top_C" role="shelf" label="C1" x="0.675" y="0.965" yaw="0" shape="box" width="0.5625" height="1.05" />
+  <feature id="shelf_top_D" role="shelf" label="D1" x="2.025" y="1.23" yaw="0" shape="box" width="0.5625" height="0.9" />
+  <feature id="shelf_bot_A" role="shelf" label="A2" x="-2.025" y="-0.675" yaw="0" shape="box" width="0.5625" height="0.6" />
+  <feature id="shelf_bot_B" role="shelf" label="B2" x="-0.675" y="-0.85" yaw="0" shape="box" width="0.5625" height="0.85" />
+  <feature id="shelf_bot_C" role="shelf" label="C2" x="0.675" y="-0.775" yaw="0" shape="box" width="0.5625" height="0.6" />
+  <feature id="shelf_bot_D" role="shelf" label="D2" x="2.025" y="-0.775" yaw="0" shape="box" width="0.5625" height="0.7" />
+  <feature id="zone_nhan_hang" role="zone" label="NHẬN HÀNG" x="-3.1032" y="1.95" yaw="0" shape="box" width="1.125" height="0.9" />
+  <feature id="zone_xuat_hang" role="zone" label="XUẤT HÀNG" x="3.1032" y="1.95" yaw="0" shape="box" width="1.125" height="0.9" />
+  <feature id="zone_tram_sac" role="zone" label="TRẠM SẠC" x="-2.7" y="-2.15625" yaw="0" shape="box" width="1.95" height="0.825" />
+  <feature id="zone_dong_goi" role="zone" label="ĐÓNG GÓI" x="3.1125" y="-2.15625" yaw="0" shape="box" width="1.125" height="0.825" />
+  <feature id="zone_loi_di_bo" role="zone" label="LỐI ĐI BỘ AN TOÀN" x="0.4125" y="-2.33125" yaw="0" shape="box" width="4.275" height="0.55" />
+  <feature id="zone_loi_cat_ngang" role="zone" label="LỐI ĐI CHÍNH" x="0" y="0" yaw="0" shape="box" width="4.95" height="0.75" />
+  <feature id="fence_tram_sac_1" role="divider" label="" x="-3.02505" y="-2.15625" yaw="0" shape="box" width="0.0225" height="0.825" />
+  <feature id="fence_tram_sac_2" role="divider" label="" x="-2.37495" y="-2.15625" yaw="0" shape="box" width="0.0225" height="0.825" />
+  <feature id="landmark_nw_L_horizontal" role="landmark" label="Mốc chữ L" x="-3.1" y="2.48125" yaw="0" shape="box" width="0.9" height="0.25" />
+  <feature id="landmark_nw_L_vertical" role="landmark" label="Mốc chữ L" x="-2.775" y="2.24125" yaw="0" shape="box" width="0.25" height="0.23" />
+  <feature id="landmark_east_cabinet" role="landmark" label="Tủ kỹ thuật" x="3.415625" y="0.95" yaw="0" shape="box" width="0.63125" height="0.5" />
+  <feature id="landmark_south_round_pillar" role="landmark" label="Cột tròn" x="3.5" y="-1.4" yaw="0" shape="circle" radius="0.2" />
+</warehouseLayout>
